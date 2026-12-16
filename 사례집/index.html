@@ -1,161 +1,23 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>공학 해부도 사례집</title>
-<meta name="description" content="실제 기계와 장치의 속을 아이소메트릭 해부도로 보여 주는 인터랙티브 한국어 수업 자료입니다.">
+<meta name="robots" content="noindex">
+<title>새 주소로 옮겼습니다 · TechEdu Lab</title>
+<script>
+  // 같은 경로의 새 주소(techedu-lab.github.io)로 바로 이동합니다.
+  location.replace("https://techedu-lab.github.io" + location.pathname + location.search + location.hash);
+</script>
 <style>
-:root {
-  --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --sub: #5e5d58; --line: #dcdad3;
-  --tint: #e3f2e8; --tint-ink: #1f7a4a; --note: #8a5a00; --accent: #2d4fb3;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #121211; --card: #1b1b1a; --ink: #ecebe6; --sub: #a3a29c; --line: #2f2f2c;
-    --tint: #173323; --tint-ink: #7fd3a1; --note: #f0c46b; --accent: #8fa8ff;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #121211; --card: #1b1b1a; --ink: #ecebe6; --sub: #a3a29c; --line: #2f2f2c;
-  --tint: #173323; --tint-ink: #7fd3a1; --note: #f0c46b; --accent: #8fa8ff;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink);
-  font: 15px/1.65 "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
-}
-a { color: var(--accent); }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 40px 16px 80px; }
-header h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
-header p { margin: 0; color: var(--sub); max-width: 760px; }
-.howto { margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; max-width: 980px; }
-.howto li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 14px; color: var(--sub); }
-.howto strong { display: block; color: var(--ink); font-size: 14px; }
-h2 { font-size: 20px; margin: 44px 0 4px; }
-.lead { margin: 0 0 16px; color: var(--sub); max-width: 760px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
-.card a.thumb { display: block; aspect-ratio: 4 / 3; background: var(--bg); overflow: hidden; }
-.card a.thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.body h3 { margin: 0; font-size: 17px; }
-.body p { margin: 0; color: var(--sub); font-size: 14px; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font-size: 12px; border: 1px solid var(--line); border-radius: 99px; padding: 0 9px; color: var(--sub); }
-.learn { font-size: 13.5px; border-left: 3px solid var(--accent); padding-left: 10px; color: var(--ink); }
-.note { font-size: 13px; color: var(--note); }
-.open { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: auto; padding: 8px 10px; border-radius: 8px; background: var(--tint); font-size: 14px; }
-.open a { text-decoration: none; font-weight: 600; }
-.open a:hover { text-decoration: underline; }
-.open .main { color: var(--tint-ink); }
-footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--sub); font-size: 13px; }
-footer p { margin: 4px 0; }
+  body { font-family: "Pretendard", "Malgun Gothic", system-ui, sans-serif; max-width: 560px; margin: 15vh auto; padding: 0 24px; line-height: 1.7; color: #222; }
+  a { color: #2f6fde; font-weight: 600; }
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>공학 해부도 사례집</h1>
-  <p>실제 기계와 장치의 속을 아이소메트릭 해부도로 보여 주는 인터랙티브 수업 자료입니다. 값을 바꾸면 그림이 물리 모델대로 반응하고, 부품에 마우스를 올리면 한국어 설명이 나오며, 단계 가이드와 탐구 질문으로 원리를 따라갈 수 있습니다.</p>
-  <ul class="howto">
-    <li><strong>바로 열기</strong>그림을 누르면 브라우저에서 바로 열립니다. 설치할 것이 없습니다.</li>
-    <li><strong>인터넷 없이</strong>페이지 하나가 파일 하나입니다. 내려받아 두면 인터넷 없이 교실에서 쓸 수 있습니다.</li>
-    <li><strong>학습 패널</strong>오른쪽 패널의 실험·단계·질문·부품 탭으로 수업 흐름을 따라갑니다.</li>
-    <li><strong>화면 선택</strong>어두운 화면과 밝은 화면이 있습니다. 휴대폰에서는 패널이 그림 아래로 내려갑니다.</li>
-  </ul>
-</header>
-
-<h2>기술교육 공학 사례</h2>
-<p class="lead">고등학교 기술 교과의 에너지, 수송, 제조, 건설, 정보통신, 로봇·제어 영역에서 고른 공학 사례입니다. 인쇄용 A4 PDF를 함께 제공합니다.</p>
-<div class="grid" id="eng"></div>
-
-<h2>과학·기술 원리 해부도</h2>
-<p class="lead">회로, 측정, 컴퓨터, 운동, 파동, 회전, 탄성 같은 기본 원리를 하나의 물체로 보여 주는 해부도입니다.</p>
-<div class="grid" id="basic"></div>
-
-<footer>
-  <p>그림과 공통 키트는 <a href="https://github.com/wheresryan22/anatomy">wheresryan22/anatomy</a>(MIT License)를 바탕으로 만들었습니다. 이 사례집도 MIT License로 자유롭게 수업에 쓰고 고쳐 쓸 수 있습니다.</p>
-  <p>각 페이지 아래의 "모델" 설명에 계산에 쓴 가정과 단순화를 밝혀 두었습니다. 실제 기기의 수치는 대표값입니다.</p>
-</footer>
-</div>
-
-<script>
-// 기술교육 공학 사례 (pdf: 인쇄용 A4 PDF가 있음)
-const ENG = [
-  { id: "servo-motor", name: "서보 모터", tags: ["로봇·제어"], pdf: true,
-    what: "케이스를 잘라 DC 모터, 4단 감속 기어, 위치 센서(가변저항), 제어 기판을 보여 줍니다. 펄스 폭으로 목표 각도를 정하면 되먹임 제어로 바늘이 따라가고, 응답 그래프가 함께 그려집니다. 바늘을 손으로 비틀어 볼 수도 있습니다.",
-    learn: "PWM 펄스 폭과 각도, P 제어의 오버슈트와 처짐(정상상태 오차), 감속비에 따른 토크와 속도의 교환" },
-  { id: "seismic-tower", name: "내진·면진 고층 건물", tags: ["건설"], pdf: true,
-    what: "철골 건물 모형에 면진 고무받침과 옥상 동조 질량 감쇠기(TMD)를 달았습니다. 땅의 진동수, 층수, 감쇠비를 바꾸면 공진 곡선 위의 점을 따라 건물의 흔들림이 커지거나 줄어듭니다.",
-    learn: "고유진동수 f = (1/2π)√(k/m), 공진과 증폭률, 면진과 TMD가 공진을 누르는 원리" },
-  { id: "heat-pump", name: "히트펌프", tags: ["에너지"], pdf: true,
-    what: "분리형 냉난방기를 잘라 냉매가 도는 길을 보여 줍니다. 사방 밸브를 누르면 냉방과 난방이 뒤바뀌고, 냉매 색이 온도와 압력 상태를 나타냅니다. 바깥이 추워지면 성능계수가 떨어지고 실외 코일에 서리가 낍니다.",
-    learn: "냉동 사이클, 성능계수 COP, 에너지 보존 Q고 = W + Q저: '전기보다 많은 열'이라는 오개념 다루기" },
-  { id: "wind-turbine", name: "풍력 발전기", tags: ["에너지"], pdf: true,
-    what: "2 MW급 발전기의 나셀을 열어 기어박스와 발전기를 보여 줍니다. 풍속을 바꾸면 출력 곡선 위 운전점이 움직이고, 강풍에는 블레이드를 세워 멈춥니다. 그림을 끌어 바람 방향을 바꿀 수 있습니다.",
-    learn: "P = ½ρAv³Cp와 베츠 한계 59.3 %, 증속 기어비, 피치 제어로 강풍에 대응하는 방법" },
-  { id: "fiber-link", name: "광섬유 통신", tags: ["정보통신"], pdf: true,
-    what: "글자가 ASCII 8비트 빛 펄스로 바뀌어 광섬유를 지나 수신기에서 다시 글자로 돌아옵니다. 입사각과 굴절률, 휨 반지름을 바꾸면 전반사가 깨져 빛이 새어 나갑니다.",
-    learn: "임계각 θc = arcsin(n₂/n₁), 개구수와 수용각, 거리에 따른 감쇠와 휨 손실" },
-];
-
-// 과학·기술 원리 해부도
-const BASIC = [
-  { id: "push-button", name: "누름 버튼 회로", tags: ["전기"],
-    what: "누름 버튼으로 전지와 전구의 회로를 열고 닫습니다. 전압과 저항을 바꾸면 전류, 전력, 전구 밝기가 바뀌고, 너무 높으면 필라멘트가 끊어집니다. 순간·유지 스위치를 바꾸고 전자의 흐름을 볼 수 있습니다.",
-    learn: "닫힌 회로와 열린 회로, 옴의 법칙 I = V/R, 전력 P = VI" },
-  { id: "dial-indicator", name: "다이얼 게이지", tags: ["측정"],
-    what: "캐리지를 끌어 게이지 블록 높이를 바늘 회전으로 읽습니다. 영점을 맞추고, 바늘 한 바퀴당 이동량을 바꿔 볼 수 있습니다.",
-    learn: "직선 변위를 회전으로 확대해 읽는 정밀 측정의 원리" },
-  { id: "desk-computer", name: "데스크 컴퓨터", tags: ["정보"],
-    what: "키를 누르면 키가 내려가고 ASCII 코드가 처리 장치를 지나 화면에 찍힙니다. 전원을 끄면 브라운관 화면이 접히는 모습을 느리게 볼 수 있습니다.",
-    learn: "컴퓨터의 구성: 입력 → 처리 → 출력, 문자 코드" },
-  { id: "arcade-cabinet", name: "오락기 단면", tags: ["역학", "전기"],
-    what: "동전이 경사로를 굴러 스위치 선을 밀고, 그 신호로 기계가 켜집니다. 구름과 미끄러짐, 중력, 시간 배율을 바꾸고 궤적을 남겨 볼 수 있습니다.",
-    learn: "경사면 운동(구름 a = (2/3)g sinθ), 스위치·릴레이 회로와 신호 전달" },
-  { id: "raptor-engine", name: "로켓 엔진", tags: ["수송", "에너지"],
-    what: "시험대에 매달린 로켓 엔진을 묶음별로 분해합니다. 스로틀을 바꾸면 화염과 추력이 달라지고, 산소와 메탄이 흐르는 길을 따로 볼 수 있습니다.",
-    learn: "작용·반작용, 연소, 펌프-터빈-연소실-노즐로 이어지는 에너지 흐름",
-    note: "화염은 어두운 화면에서 더 또렷하게 보입니다." },
-  { id: "ripple-tank", name: "물결통", tags: ["파동"],
-    what: "두 접촉구가 물을 두드려 간섭무늬를 만듭니다. 진동수, 파원 간격, 수심을 바꾸고 파원을 하나로 줄여 볼 수 있으며, 예측한 마디선을 겹쳐 비교합니다.",
-    learn: "파동의 간섭과 굴절, 마디선 수 2⌊d/λ + ½⌋ 예측과 확인" },
-  { id: "turning-dial", name: "다이얼 자물쇠", tags: ["기계"],
-    what: "다이얼과 그것을 돌리는 로봇 손이 3D로 돕니다. 회전각과 속도를 바꾸고, 번호 맞추기 놀이로 조합 자물쇠의 원리를 익힙니다.",
-    learn: "회전 운동과 상대 운동, 기어비와 v = rω" },
-  { id: "test-rig", name: "버튼 시험대", tags: ["역학"],
-    what: "스프링 위 버튼을 손가락 프로브가 누르고 당깁니다. 스프링 강성과 감쇠비를 바꾸면 응답 그래프가 저감쇠·임계감쇠·과감쇠로 바뀝니다.",
-    learn: "훅의 법칙과 감쇠 진동" },
-  { id: "spot-plate", name: "반점판 유리 방울", tags: ["물질"],
-    what: "간격이 다른 유리 방울 여섯 쌍이 문턱값보다 가까우면 하나로 합쳐집니다. 문턱값을 바꾸며 어느 쌍이 합쳐질지 예측합니다.",
-    learn: "응집과 표면장력의 직관(그래픽 기법임을 함께 안내), 거리와 문턱값" },
-];
-
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const href = (id, f) => encodeURI(`${id}/${f}`);
-const card = (e) => `<article class="card" id="${e.id}">
-    <a class="thumb" href="${href(e.id, e.id + "-ko.html")}">
-      <picture>
-        <source media="(prefers-color-scheme: light)" srcset="${href(e.id, "thumb-light.png")}">
-        <img src="${href(e.id, "thumb-dark.png")}" alt="${esc(e.name)} 해부도" loading="lazy">
-      </picture>
-    </a>
-    <div class="body">
-      <h3>${esc(e.name)}</h3>
-      <div class="tags">${e.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-      <p>${esc(e.what)}</p>
-      <div class="learn">${esc(e.learn)}</div>
-      ${e.note ? `<div class="note">${esc(e.note)}</div>` : ""}
-      <div class="open">
-        <a class="main" href="${href(e.id, e.id + "-ko.html")}">어두운 화면</a>
-        <a href="${href(e.id, e.id + "-ko-light.html")}">밝은 화면</a>
-        ${e.pdf ? `<a href="${href(e.id, e.id + "-a4.pdf")}">A4 PDF</a>` : ""}
-      </div>
-    </div>
-  </article>`;
-document.getElementById("eng").innerHTML = ENG.map(card).join("");
-document.getElementById("basic").innerHTML = BASIC.map(card).join("");
-</script>
+  <h1>새 주소로 옮겼습니다</h1>
+  <p>이 자료는 <b>TechEdu Lab</b>으로 옮겨졌습니다. 잠시 뒤 자동으로 이동합니다.</p>
+  <p><a id="go" href="https://techedu-lab.github.io/">새 주소로 이동 →</a></p>
+  <script>document.getElementById("go").href = "https://techedu-lab.github.io" + location.pathname + location.search + location.hash;</script>
 </body>
 </html>
